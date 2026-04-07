@@ -9,9 +9,6 @@
 		"typecheck": "tsc --noEmit",
 		"lint": "pnpx @biomejs/biome check",
 		"lint:fix": "pnpx @biomejs/biome check --write",
-		"test": "vitest",
-		"test:ui": "vitest --ui",
-		"test:run": "vitest run",
 		"preview": "vite preview"
 	},
 	"dependencies": {
