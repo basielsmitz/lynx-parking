@@ -36,7 +36,7 @@ type ResponseType = {
 			operatorinformation?: string;
 			categorie?: string;
 			locationanddimension: string;
-			location?: [number, number]; // or whatever the API actually returns
+			location?: [number, number];
 		};
 	}>;
 };
