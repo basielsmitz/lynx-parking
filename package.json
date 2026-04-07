@@ -39,6 +39,7 @@
 		"@vitest/ui": "4.1.2",
 		"globals": "^17.4.0",
 		"jsdom": "26.1.0",
+		"sass-embedded": "^1.99.0",
 		"typescript": "~5.9.3",
 		"vite": "^8.0.1",
 		"vitest": "^4.1.2"
