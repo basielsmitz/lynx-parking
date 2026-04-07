@@ -7,17 +7,17 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 //parking detail data = name, description, openingHours, website, operator, isLez, type bonus (googleMap)
 
 export type ParkingType = {
-	id?: string;
-	name?: string;
-	isOpen?: boolean;
-	availableSpaces?: number;
-	totalSpaces?: number;
-	description?: string;
-	hours?: string;
-	website?: string;
-	operator?: string;
-	type?: string;
-	isLEZ?: boolean;
+	id: string;
+	name: string;
+	isOpen: boolean;
+	availableSpaces: number;
+	totalSpaces: number;
+	description: string;
+	hours: string;
+	website: string;
+	operator: string;
+	type: string;
+	isLEZ: boolean;
 	address?: string;
 };
 
@@ -59,23 +59,23 @@ export const parkingApi = createApi({
 				return response.records.map((record) => {
 					const fields = record.fields;
 					const id = record.recordid;
-					let { roadname: address } = JSON.parse(fields.locationanddimension);
+					let { roadName: address } = JSON.parse(fields.locationanddimension);
 					if (address === "?") address = undefined;
-					const isLez = fields.categorie?.includes("in LEZ");
+					const isLEZ = fields.categorie === "parking in LEZ";
 
 					return {
-						isOpen: fields.isopennow,
-						availableSpaces: fields.availablecapacity,
-						totalSpaces: fields.totalcapacity,
-						id,
-						name: fields.name,
-						type: fields.type,
-						description: fields.description,
-						hours: fields.openingtimesdescription,
-						website: fields.id,
-						operator: fields.operatorinformation,
-						isLez,
-						address,
+						isOpen: !!fields.isopennow,
+						availableSpaces: fields.availablecapacity ?? 0,
+						totalSpaces: fields.totalcapacity ?? 0,
+						id: id ?? "",
+						name: fields.name ?? "",
+						type: fields.type ?? "",
+						description: fields.description ?? "",
+						hours: fields.openingtimesdescription ?? "",
+						website: fields.id ?? "",
+						operator: fields.operatorinformation ?? "",
+						isLEZ: isLEZ ?? false,
+						address: address ?? "",
 					};
 				});
 			},
