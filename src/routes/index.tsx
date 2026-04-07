@@ -1,8 +1,9 @@
+import { store } from "@/store/store";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
 	beforeLoad: () => {
-		const hasAccount = true;
+		const hasAccount = !!store.getState().account.licensePlate;
 		if (hasAccount)
 			throw redirect({
 				to: "/parking",

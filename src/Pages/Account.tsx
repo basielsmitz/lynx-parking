@@ -2,18 +2,34 @@ import { Button, Field, Input } from "@chakra-ui/react";
 import { useForm } from "@tanstack/react-form";
 
 import "./Account.scss";
+import { useNavigate } from "@tanstack/react-router";
+import { useDispatch, useSelector } from "react-redux";
+import {
+	updateAccountData,
+	type AccountType,
+} from "@/store/slices/accountSlice";
 
 function Account() {
+	const account = useSelector(
+		(state: { account: AccountType }) => state.account,
+	);
+	const dispatch = useDispatch();
+	const navigate = useNavigate();
 	const form = useForm({
 		defaultValues: {
-			firstName: "",
-			familyName: "",
-			licensePlate: "",
-			carMake: "",
-			carModel: "",
+			firstName: account.firstName || "",
+			familyName: account.familyName || "",
+			licensePlate: account.licensePlate || "",
+			carMake: account.carMake || "",
+			carModel: account.carModel || "",
 		},
 		onSubmit: async ({ value }) => {
 			console.log({ value });
+
+			dispatch(updateAccountData(value));
+			navigate({
+				to: "/parking",
+			});
 		},
 	});
 

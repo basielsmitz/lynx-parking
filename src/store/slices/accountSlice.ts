@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-export type Account = {
+export type AccountType = {
 	firstName: string | null;
 	familyName: string | null;
 	licensePlate: string | null;
@@ -8,7 +8,7 @@ export type Account = {
 	carModel: string | null;
 };
 
-const initialState: Account = {
+const initialState: AccountType = {
 	firstName: null,
 	familyName: null,
 	licensePlate: null,
