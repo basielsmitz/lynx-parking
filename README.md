@@ -1,6 +1,6 @@
 # React SPA Prototyping Template
 
-A fast, minimal React SPA template for prototyping with Vite, TypeScript, Chakra UI, TanStack Router, TanStack Form, Redux Toolkit, Vitest, and Biome.
+A React SPA for Lynx assessment building a parking space monitoring application for the parking garages in Ghent using their open data platform.
 
 ---
 
@@ -18,22 +18,6 @@ A fast, minimal React SPA template for prototyping with Vite, TypeScript, Chakra
 
 ---
 
-## Purpose
-
-A practical starting point for building single-page React applications quickly.
-
-This template favors:
-
-* fast local development
-* minimal configuration
-* typed routing
-* simple state management
-* accessible UI components
-* consistent formatting and linting
-
-
----
-
 ## Features
 
 * ⚡ Vite-based development
@@ -48,13 +32,6 @@ This template favors:
 ---
 
 ## Getting Started
-
-### 1. Clone the repository
-
-```bash
-git clone <your-repo-url>
-cd <your-project-name>
-```
 
 ### 2. Install dependencies
 
@@ -125,20 +102,3 @@ pnpm preview
 ```
 
 Preview the production build.
-
----
-
-## Testing Notes
-
-* Uses Vitest with `jsdom` (pinned to 26.x for stability)
-* Testing Library for component tests
-* Global matchers via `@testing-library/jest-dom`
-* Setup file: `src/test/setup.ts`
-
-Example:
-
-```tsx
-render(<Component />)
-expect(screen.getByText("text")).toBeInTheDocument()
-```
-
