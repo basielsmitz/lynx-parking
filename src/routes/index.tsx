@@ -1,5 +1,5 @@
-import { store } from "@/store/store";
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { store } from "@/store/store";
 
 export const Route = createFileRoute("/")({
 	beforeLoad: () => {

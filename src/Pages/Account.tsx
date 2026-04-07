@@ -5,8 +5,8 @@ import "./Account.scss";
 import { useNavigate } from "@tanstack/react-router";
 import { useDispatch, useSelector } from "react-redux";
 import {
-	updateAccountData,
 	type AccountType,
+	updateAccountData,
 } from "@/store/slices/accountSlice";
 
 function Account() {

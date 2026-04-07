@@ -2,8 +2,8 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import { createRouter, RouterProvider } from "@tanstack/react-router";
-import { Provider as ChakraProvider } from "@/components/ui/provider";
 import { Provider } from "react-redux";
+import { Provider as ChakraProvider } from "@/components/ui/provider";
 
 // Import the generated route tree
 import { routeTree } from "./routeTree.gen";

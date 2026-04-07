@@ -1,8 +1,11 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
+import { setupListeners } from "@reduxjs/toolkit/query";
+import { parkingApi } from "./api/parkingApi";
 import accountReducer from "./slices/accountSlice";
 
 const rootReducer = combineReducers({
 	account: accountReducer,
+	[parkingApi.reducerPath]: parkingApi.reducer,
 });
 
 const getAccountFromLocalStorage = () => {
@@ -20,7 +23,11 @@ const preloadedState = {
 export const store = configureStore({
 	reducer: rootReducer,
 	preloadedState,
+	middleware: (getDefaultMiddleware) =>
+		getDefaultMiddleware().concat(parkingApi.middleware),
 });
+
+setupListeners(store.dispatch);
 
 store.subscribe(() => {
 	try {
