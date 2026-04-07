@@ -1,4 +1,4 @@
-import { Field, Input, Button } from "@chakra-ui/react";
+import { Button, Field, Input } from "@chakra-ui/react";
 import { useForm } from "@tanstack/react-form";
 
 import "./Account.scss";
