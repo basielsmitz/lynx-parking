@@ -1,4 +1,4 @@
-# React SPA Prototyping Template
+# React SPA Lynx Parking assessment
 
 A React SPA for Lynx assessment building a parking space monitoring application for the parking garages in Ghent using their open data platform.
 
